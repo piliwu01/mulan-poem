@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>木蘭詩 完整講解</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Noto Serif TC', '標楷體', Georgia, serif;
+      background: #fdf6ec;
+      color: #3a2a1a;
+    }
+
+    header {
+      background: linear-gradient(135deg, #8b1a1a 0%, #c0392b 50%, #8b1a1a 100%);
+      color: #fff8e7;
+      text-align: center;
+      padding: 48px 20px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '⚔';
+      font-size: 120px;
+      position: absolute;
+      opacity: 0.08;
+      top: -10px; left: 20px;
+    }
+    header::after {
+      content: '🏹';
+      font-size: 100px;
+      position: absolute;
+      opacity: 0.08;
+      bottom: -10px; right: 20px;
+    }
+    header h1 { font-size: 2.8em; letter-spacing: 0.2em; text-shadow: 2px 2px 8px rgba(0,0,0,0.4); }
+    header p { margin-top: 10px; font-size: 1.1em; opacity: 0.9; letter-spacing: 0.1em; }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 20px;
+      background: #fff3e0;
+      border-bottom: 2px solid #e8c87a;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav a {
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 20px;
+      background: #fff;
+      color: #8b1a1a;
+      border: 1px solid #c0392b;
+      font-size: 0.95em;
+      transition: all 0.2s;
+    }
+    nav a:hover { background: #8b1a1a; color: #fff; }
+
+    main { max-width: 900px; margin: 0 auto; padding: 30px 20px 60px; }
+    section { margin-bottom: 50px; }
+    section h2 {
+      font-size: 1.6em;
+      color: #8b1a1a;
+      border-left: 5px solid #c0392b;
+      padding-left: 14px;
+      margin-bottom: 20px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .info-card {
+      background: #fff;
+      border: 1px solid #e8c87a;
+      border-radius: 10px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .info-card h3 { font-size: 0.85em; color: #999; margin-bottom: 6px; }
+    .info-card p { font-size: 1em; color: #3a2a1a; font-weight: bold; }
+
+    .stanza-block {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      border: 1px solid #e8c87a;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+    .stanza-block h3 {
+      font-size: 1em;
+      color: #c0392b;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #e8c87a;
+    }
+    .poem-text {
+      font-size: 1.15em;
+      line-height: 2.4;
+      color: #2c1a0e;
+      margin-bottom: 14px;
+      letter-spacing: 0.05em;
+    }
+    .poem-text .hl { color: #c0392b; font-weight: bold; }
+    .annotation {
+      background: #fff8e7;
+      border-left: 3px solid #e8c87a;
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92em;
+      line-height: 1.9;
+      color: #5a4a3a;
+      margin-bottom: 10px;
+    }
+    .modern {
+      background: #f0f7ff;
+      border-left: 3px solid #5b9bd5;
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92em;
+      line-height: 1.9;
+      color: #2a4a6a;
+    }
+    .label {
+      display: inline-block;
+      font-size: 0.75em;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+    }
+    .label.annot { background: #e8c87a; color: #5a3a00; }
+    .label.mod { background: #5b9bd5; color: #fff; }
+
+    .analysis-table { width: 100%; border-collapse: collapse; font-size: 0.95em; }
+    .analysis-table th {
+      background: #8b1a1a;
+      color: #fff;
+      padding: 10px 14px;
+      text-align: left;
+    }
+    .analysis-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #e8c87a;
+      vertical-align: top;
+      line-height: 1.7;
+    }
+    .analysis-table tr:nth-child(even) td { background: #fff8f0; }
+
+    .char-box {
+      background: linear-gradient(135deg, #fff8e7, #fff);
+      border: 2px solid #e8c87a;
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .char-box .avatar { font-size: 4em; }
+    .char-box h3 { font-size: 1.4em; color: #8b1a1a; margin: 10px 0 6px; }
+    .char-box p { font-size: 0.95em; line-height: 1.8; color: #5a4a3a; }
+
+    .theme-list { list-style: none; }
+    .theme-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      background: #fff;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      border: 1px solid #e8c87a;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+    .theme-list li .icon { font-size: 1.8em; flex-shrink: 0; }
+    .theme-list li div h4 { color: #8b1a1a; margin-bottom: 4px; }
+    .theme-list li div p { font-size: 0.92em; color: #5a4a3a; line-height: 1.7; }
+
+    .quiz-card {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid #e8c87a;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .quiz-card .q { font-size: 1em; font-weight: bold; color: #3a2a1a; margin-bottom: 12px; }
+    .options { list-style: none; }
+    .options li {
+      padding: 9px 14px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .options li:hover { background: #fff3e0; border-color: #c0392b; }
+    .options li.correct { background: #e8f5e9; border-color: #2e7d32; color: #2e7d32; }
+    .options li.wrong { background: #ffebee; border-color: #c62828; color: #c62828; }
+    .answer-reveal {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: #fff8e7;
+      border-radius: 8px;
+      font-size: 0.9em;
+      color: #5a3a00;
+      line-height: 1.7;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #3a2a1a;
+      color: #c8a96e;
+      font-size: 0.9em;
+      letter-spacing: 0.05em;
+      line-height: 2;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>木 蘭 詩</h1>
+  <p>北朝樂府・中國文學史上最傑出的敘事詩之一</p>
+</header>
+
+<nav>
+  <a href="#background">📜 作品背景</a>
+  <a href="#fulltext">📖 原文講解</a>
+  <a href="#analysis">✍️ 修辭賞析</a>
+  <a href="#character">🦁 人物形象</a>
+  <a href="#themes">💡 主題思想</a>
+  <a href="#quiz">📝 隨堂測驗</a>
+</nav>
+
+<main>
+
+  <!-- 作品背景 -->
+  <section id="background">
+    <h2>📜 作品背景</h2>
+    <div class="info-grid">
+      <div class="info-card"><h3>朝代</h3><p>北朝（南北朝時期）</p></div>
+      <div class="info-card"><h3>文體</h3><p>樂府詩（敘事詩）</p></div>
+      <div class="info-card"><h3>作者</h3><p>不詳（民間集體創作）</p></div>
+      <div class="info-card"><h3>出處</h3><p>《樂府詩集》</p></div>
+      <div class="info-card"><h3>字數</h3><p>約 330 字</p></div>
+      <div class="info-card"><h3>地位</h3><p>與《孔雀東南飛》並稱「樂府雙璧」</p></div>
+    </div>
+    <div class="annotation">
+      <span class="label annot">背景說明</span><br>
+      北朝時期戰事頻繁，朝廷大量徵兵。木蘭詩描寫一位女子代父從軍、征戰十二年後榮歸故里的故事，
+      反映了人民對戰爭的複雜情感——既有保家衛國的豪情，也有渴望和平、思念家鄉的深情。
+    </div>
+  </section>
+
+  <!-- 原文講解 -->
+  <section id="fulltext">
+    <h2>📖 原文逐段講解</h2>
+
+    <div class="stanza-block">
+      <h3>第一段｜木蘭織布，憂心聽令</h3>
+      <div class="poem-text">
+        唧唧復唧唧，<span class="hl">木蘭當戶織</span>。<br>
+        不聞機杼聲，惟聞女嘆息。<br>
+        問女何所思，問女何所憶。<br>
+        女亦無所思，女亦無所憶。<br>
+        <span class="hl">昨夜見軍帖</span>，可汗大點兵，<br>
+        軍書十二卷，卷卷有爺名。<br>
+        阿爺無大兒，木蘭無長兄，<br>
+        願為市鞍馬，從此替爺征。
+      </div>
+      <div class="annotation">
+        <span class="label annot">字詞注釋</span><br>
+        ・<b>唧唧</b>：織布機的聲音（擬聲詞）<br>
+        ・<b>當戶</b>：對著門，靠近門口<br>
+        ・<b>機杼</b>：織布機的梭子<br>
+        ・<b>軍帖</b>：徵兵的文書<br>
+        ・<b>可汗</b>：北方民族對君王的稱呼<br>
+        ・<b>爺</b>：父親<br>
+        ・<b>市</b>：購買
+      </div>
+      <div class="modern">
+        <span class="label mod">白話語譯</span><br>
+        織布機嗡嗡作響，木蘭對著門在織布。突然聽不見機杼聲，只聽見女兒的嘆息聲。
+        問她在想什麼，她說沒什麼特別。昨晚看到徵兵文書，皇上大規模點兵，
+        十二卷文書上都有父親的名字。父親沒有成年兒子，木蘭沒有兄長，
+        願意去買馬備鞍，代替父親出征。
+      </div>
+    </div>
+
+    <div class="stanza-block">
+      <h3>第二段｜購置裝備，踏上征途</h3>
+      <div class="poem-text">
+        東市買駿馬，西市買鞍韉，<br>
+        南市買轡頭，北市買長鞭。<br>
+        旦辭爺娘去，<span class="hl">暮宿黃河邊</span>，<br>
+        不聞爺娘喚女聲，<span class="hl">但聞黃河流水鳴濺濺</span>。<br>
+        旦辭黃河去，暮至黑山頭，<br>
+        不聞爺娘喚女聲，但聞燕山胡騎鳴啾啾。
+      </div>
+      <div class="annotation">
+        <span class="label annot">字詞注釋</span><br>
+        ・<b>鞍韉</b>（ㄢ ㄐㄧㄢ）：馬鞍和墊在馬鞍下的墊子<br>
+        ・<b>轡頭</b>（ㄆㄟˋ）：駕馭馬匹的韁繩和嚼子<br>
+        ・<b>旦</b>：早晨<br>
+        ・<b>濺濺</b>（ㄐㄧㄢ ㄐㄧㄢ）：水流聲<br>
+        ・<b>燕山</b>：今河北省北部山脈<br>
+        ・<b>啾啾</b>（ㄐㄧㄡ ㄐㄧㄡ）：馬的嘶鳴聲
+      </div>
+      <div class="modern">
+        <span class="label mod">白話語譯</span><br>
+        分別在東、西、南、北四個市場買齊了駿馬、馬鞍、韁繩和長鞭。
+        早晨辭別父母出發，傍晚就宿在黃河邊。
+        聽不見父母呼喚女兒的聲音，只聽見黃河水流潺潺。
+        早晨離開黃河，傍晚到達黑山頭，
+        聽不見父母的呼喚，只聽見燕山胡馬的嘶鳴聲。
+      </div>
+    </div>
+
+    <div class="stanza-block">
+      <h3>第三段｜征戰沙場，艱苦歲月</h3>
+      <div class="poem-text">
+        萬里赴戎機，關山度若飛。<br>
+        <span class="hl">朔氣傳金柝，寒光照鐵衣</span>。<br>
+        將軍百戰死，壯士十年歸。
+      </div>
+      <div class="annotation">
+        <span class="label annot">字詞注釋</span><br>
+        ・<b>戎機</b>：軍機，指戰事<br>
+        ・<b>關山</b>：關隘和山嶺<br>
+        ・<b>度若飛</b>：越過，快如飛翔<br>
+        ・<b>朔氣</b>：北方的寒氣<br>
+        ・<b>金柝</b>（ㄊㄨㄛˋ）：古代軍中打更用的器具<br>
+        ・<b>鐵衣</b>：鐵甲，士兵穿的盔甲
+      </div>
+      <div class="modern">
+        <span class="label mod">白話語譯</span><br>
+        跋涉萬里奔赴戰場，越過關隘山嶺快如飛翔。
+        北方寒氣中傳來打更聲，月光照在冰冷的鐵甲上。
+        將軍身經百戰後戰死沙場，壯士奮鬥十年終於班師回朝。
+      </div>
+    </div>
+
+    <div class="stanza-block">
+      <h3>第四段｜得勝歸來，辭官思家</h3>
+      <div class="poem-text">
+        歸來見天子，天子坐明堂。<br>
+        策勳十二轉，賞賜百千強。<br>
+        可汗問所欲，<span class="hl">木蘭不用尚書郎</span>，<br>
+        願馳千里足，送兒還故鄉。
+      </div>
+      <div class="annotation">
+        <span class="label annot">字詞注釋</span><br>
+        ・<b>明堂</b>：古代天子舉行朝會的大殿<br>
+        ・<b>策勳十二轉</b>：記下最高等級的功勳<br>
+        ・<b>百千強</b>：賞賜財物非常豐厚<br>
+        ・<b>尚書郎</b>：朝廷高官職位<br>
+        ・<b>千里足</b>：駿馬
+      </div>
+      <div class="modern">
+        <span class="label mod">白話語譯</span><br>
+        勝利歸來覲見天子，天子在明堂接受朝見。
+        給木蘭記下最高等級的功勳，賞賜無數財寶。
+        皇上問木蘭想要什麼，木蘭說不需要做官，
+        只願騎著駿馬送我回故鄉。
+      </div>
+    </div>
+
+    <div class="stanza-block">
+      <h3>第五段｜回到家園，恢復女兒身</h3>
+      <div class="poem-text">
+        爺娘聞女來，出郭相扶將；<br>
+        阿姊聞妹來，當戶理紅妝；<br>
+        小弟聞姊來，磨刀霍霍向豬羊。<br>
+        開我東閣門，坐我西閣床，<br>
+        脫我戰時袍，著我舊時裳，<br>
+        當窗理雲鬢，對鏡帖花黃。<br>
+        <span class="hl">出門看火伴，火伴皆驚惶</span>：<br>
+        同行十二年，不知木蘭是女郎。
+      </div>
+      <div class="annotation">
+        <span class="label annot">字詞注釋</span><br>
+        ・<b>郭</b>：外城<br>
+        ・<b>相扶將</b>：互相攙扶<br>
+        ・<b>紅妝</b>：女子的妝容打扮<br>
+        ・<b>霍霍</b>：磨刀的聲音（擬聲詞）<br>
+        ・<b>雲鬢</b>：像雲一樣蓬鬆的髮髻<br>
+        ・<b>帖花黃</b>：貼上黃色的花鈿（古代女子妝飾）<br>
+        ・<b>火伴</b>：同伍的戰友
+      </div>
+      <div class="modern">
+        <span class="label mod">白話語譯</span><br>
+        父母聽說女兒回來，互相攙扶出城迎接；姊姊聽說妹妹回來，對著門梳妝打扮；
+        小弟聽說姊姊回來，霍霍磨刀準備宰豬殺羊慶祝。
+        打開自己閨房的門，坐在久違的床上，脫下戰袍換上昔日女裝，
+        對窗梳理秀髮，對鏡貼上花黃。
+        走出門來與戰友相見，戰友們都大為驚訝：
+        「一起出征十二年，竟然不知道木蘭是個女子！」
+      </div>
+    </div>
+
+    <div class="stanza-block">
+      <h3>第六段｜結語比喻</h3>
+      <div class="poem-text">
+        <span class="hl">雄兔腳撲朔，雌兔眼迷離；</span><br>
+        雙兔傍地走，安能辨我是雄雌？
+      </div>
+      <div class="annotation">
+        <span class="label annot">字詞注釋</span><br>
+        ・<b>撲朔</b>：兔子奔跑時腳爪不停撥動的樣子<br>
+        ・<b>迷離</b>：眼睛瞇著的樣子<br>
+        ・<b>傍地走</b>：並排奔跑
+      </div>
+      <div class="modern">
+        <span class="label mod">白話語譯</span><br>
+        雄兔腳爪不停撥動，雌兔眼睛迷濛微瞇；
+        兩隻兔子並排奔跑，怎麼能分辨哪隻是雄哪隻是雌呢？
+        （言下之意：男女在同樣條件下，能力並無差別。）
+      </div>
+    </div>
+  </section>
+
+  <!-- 修辭賞析 -->
+  <section id="analysis">
+    <h2>✍️ 修辭技巧賞析</h2>
+    <table class="analysis-table">
+      <thead>
+        <tr><th>修辭手法</th><th>原文例句</th><th>說明與效果</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>排比</b></td>
+          <td>東市買駿馬，西市買鞍韉，南市買轡頭，北市買長鞭</td>
+          <td>四句結構相同，節奏整齊，表現木蘭備戰的迅速與決心。</td>
+        </tr>
+        <tr>
+          <td><b>對偶</b></td>
+          <td>朔氣傳金柝，寒光照鐵衣</td>
+          <td>上下句字數、詞性相對，聲音對應視覺，勾勒邊塞夜晚的蒼涼景象。</td>
+        </tr>
+        <tr>
+          <td><b>擬聲</b></td>
+          <td>唧唧復唧唧／濺濺／啾啾／霍霍</td>
+          <td>運用聲音模擬，增加詩的生動感，帶領讀者身臨其境。</td>
+        </tr>
+        <tr>
+          <td><b>互文</b></td>
+          <td>東市買駿馬，西市買鞍韉……</td>
+          <td>前後文意互相補充，表達在各地市場購齊所有裝備，並非各市只買一樣。</td>
+        </tr>
+        <tr>
+          <td><b>頂針（聯珠）</b></td>
+          <td>旦辭爺娘去，暮宿黃河邊……旦辭黃河去，暮至黑山頭</td>
+          <td>前句末尾詞語成為下句開頭，緊密連結，表現行軍的連續與快速。</td>
+        </tr>
+        <tr>
+          <td><b>比喻</b></td>
+          <td>雄兔腳撲朔，雌兔眼迷離</td>
+          <td>以兔子比喻男女，巧妙作結，點明女子能力不輸男子的主題。</td>
+        </tr>
+        <tr>
+          <td><b>反問</b></td>
+          <td>安能辨我是雄雌？</td>
+          <td>以反問強調觀點，有力收束全詩，餘韻悠長。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 人物形象 -->
+  <section id="character">
+    <h2>🦁 木蘭的人物形象</h2>
+    <div class="char-box">
+      <div class="avatar">🌺⚔️</div>
+      <h3>花木蘭</h3>
+      <p>木蘭是一個集多種美德於一身的女英雄形象，既有傳統女性的溫柔孝順，又有超越性別框架的英勇智慧。</p>
+    </div>
+    <ul class="theme-list">
+      <li>
+        <span class="icon">💛</span>
+        <div>
+          <h4>孝順</h4>
+          <p>父親年邁體弱，家中無長男，木蘭毫不猶豫決定代父從軍，展現深厚的孝道精神。</p>
+        </div>
+      </li>
+      <li>
+        <span class="icon">🦅</span>
+        <div>
+          <h4>勇敢果決</h4>
+          <p>一介女子，敢於挑戰傳統性別角色，獨自踏上萬里征途，歷經十二年戰役而倖存歸來。</p>
+        </div>
+      </li>
+      <li>
+        <span class="icon">🏠</span>
+        <div>
+          <h4>淡泊名利</h4>
+          <p>功成名就後，拒絕皇帝賜予的高官厚祿，只願回鄉與家人團聚，體現對家的深深眷戀。</p>
+        </div>
+      </li>
+      <li>
+        <span class="icon">🧠</span>
+        <div>
+          <h4>機智謹慎</h4>
+          <p>在軍中隱瞞女性身份長達十二年，足見其心思縝密、處事謹慎。</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 主題思想 -->
+  <section id="themes">
+    <h2>💡 主題思想</h2>
+    <ul class="theme-list">
+      <li>
+        <span class="icon">👨‍👩‍👧</span>
+        <div>
+          <h4>孝道與家庭之愛</h4>
+          <p>木蘭代父從軍的核心動機是孝順，詩中多次描寫她對父母的思念，體現儒家重視的孝親精神。</p>
+        </div>
+      </li>
+      <li>
+        <span class="icon">⚖️</span>
+        <div>
+          <h4>男女平等的先進思想</h4>
+          <p>「雙兔傍地走，安能辨我是雄雌」以比喻點出：女子在相同條件下，能力絕不遜於男子，具有超越時代的平等意識。</p>
+        </div>
+      </li>
+      <li>
+        <span class="icon">🕊️</span>
+        <div>
+          <h4>反戰與渴望和平</h4>
+          <p>詩中描寫戰爭的艱苦（朔氣傳金柝，寒光照鐵衣），木蘭最終選擇回鄉，隱含人民對和平生活的嚮往。</p>
+        </div>
+      </li>
+      <li>
+        <span class="icon">🏡</span>
+        <div>
+          <h4>對故鄉與平凡生活的珍視</h4>
+          <p>功成身退，回歸家園，換上女裝，代表木蘭對平凡生活的肯定——名利不如家人溫暖。</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 隨堂測驗 -->
+  <section id="quiz">
+    <h2>📝 隨堂測驗</h2>
+
+    <div class="quiz-card">
+      <div class="q">1. 木蘭詩屬於哪一種文體？</div>
+      <ul class="options">
+        <li onclick="answer(this, false)">（A）詞</li>
+        <li onclick="answer(this, false)">（B）古體詩</li>
+        <li onclick="answer(this, true)">（C）樂府詩</li>
+        <li onclick="answer(this, false)">（D）律詩</li>
+      </ul>
+      <div class="answer-reveal">正解：（C）樂府詩。木蘭詩是北朝樂府詩，收錄於《樂府詩集》。</div>
+    </div>
+
+    <div class="quiz-card">
+      <div class="q">2. 「東市買駿馬，西市買鞍韉，南市買轡頭，北市買長鞭」使用的主要修辭是？</div>
+      <ul class="options">
+        <li onclick="answer(this, false)">（A）比喻</li>
+        <li onclick="answer(this, true)">（B）排比（兼含互文）</li>
+        <li onclick="answer(this, false)">（C）誇飾</li>
+        <li onclick="answer(this, false)">（D）頂針</li>
+      </ul>
+      <div class="answer-reveal">正解：（B）排比兼含互文。四句句型相同為排比；實際意義是在各市場購齊所有物品，並非各市只買一樣，故也含互文。</div>
+    </div>
+
+    <div class="quiz-card">
+      <div class="q">3. 木蘭立功後，皇上問她想要什麼，她的回答是？</div>
+      <ul class="options">
+        <li onclick="answer(this, false)">（A）要黃金萬兩</li>
+        <li onclick="answer(this, false)">（B）要封為將軍</li>
+        <li onclick="answer(this, true)">（C）不要官位，只願回故鄉</li>
+        <li onclick="answer(this, false)">（D）要娶一位夫婿</li>
+      </ul>
+      <div class="answer-reveal">正解：（C）。原文「木蘭不用尚書郎，願馳千里足，送兒還故鄉」，體現其淡泊名利、思念家鄉的性格。</div>
+    </div>
+
+    <div class="quiz-card">
+      <div class="q">4. 「朔氣傳金柝，寒光照鐵衣」的「朔氣」是指？</div>
+      <ul class="options">
+        <li onclick="answer(this, false)">（A）南方的濕熱之氣</li>
+        <li onclick="answer(this, true)">（B）北方的寒氣</li>
+        <li onclick="answer(this, false)">（C）早晨的霧氣</li>
+        <li onclick="answer(this, false)">（D）戰場的硝煙之氣</li>
+      </ul>
+      <div class="answer-reveal">正解：（B）北方的寒氣。「朔」指北方，「朔氣」即北方吹來的寒冷之氣，描繪邊塞夜晚的嚴寒景象。</div>
+    </div>
+
+    <div class="quiz-card">
+      <div class="q">5. 結尾以「雙兔傍地走，安能辨我是雄雌」作比，主要想表達什麼？</div>
+      <ul class="options">
+        <li onclick="answer(this, false)">（A）兔子很難分辨雄雌</li>
+        <li onclick="answer(this, false)">（B）木蘭喜歡養兔子</li>
+        <li onclick="answer(this, true)">（C）女子的能力不遜於男子</li>
+        <li onclick="answer(this, false)">（D）男女外表差異不大</li>
+      </ul>
+      <div class="answer-reveal">正解：（C）。詩人以兔子並跑難辨雄雌，比喻木蘭與男性並肩作戰十二年而不被識破，暗示女子能力絕不輸男子，具有性別平等的進步思想。</div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  木蘭詩 完整講解｜北朝樂府詩・樂府雙璧之一<br>
+  <small>內容供學習參考使用</small>
+</footer>
+
+<script>
+  function answer(el, isCorrect) {
+    const options = el.parentElement.querySelectorAll('li');
+    options.forEach(function(o) { o.style.pointerEvents = 'none'; });
+    el.classList.add(isCorrect ? 'correct' : 'wrong');
+    var reveal = el.closest('.quiz-card').querySelector('.answer-reveal');
+    reveal.style.display = 'block';
+    if (!isCorrect) {
+      options.forEach(function(o) {
+        if (o.getAttribute('onclick') && o.getAttribute('onclick').indexOf('true') !== -1) {
+          o.classList.add('correct');
+        }
+      });
+    }
+  }
+</script>
+
+</body>
+</html>
